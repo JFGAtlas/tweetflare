@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TweetFlare</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="input">
+        <div class="brand">
+          <span>TF</span>
+          <div>
+            <h1>TweetFlare</h1>
+            <p>推文爆火解析台</p>
+          </div>
+        </div>
+        <label for="tweet">推文和评论</label>
+        <textarea id="tweet" spellcheck="false"></textarea>
+        <div class="buttons">
+          <button id="analyze">分析</button>
+          <button id="demo">载入示例</button>
+        </div>
+        <p class="note">
+          GitHub Pages 版本为纯前端体验页。Firecrawl 抓取推文链接的完整后端版本请运行 GitHub 仓库里的 FastAPI 应用。
+        </p>
+      </section>
+
+      <section class="output">
+        <div class="scores">
+          <div><small>Virality</small><strong id="viral">--</strong></div>
+          <div><small>Reply</small><strong id="reply">--</strong></div>
+          <div><small>Share</small><strong id="share">--</strong></div>
+          <div><small>Click</small><strong id="click">--</strong></div>
+          <div><small>Risk</small><strong id="risk">--</strong></div>
+        </div>
+
+        <section class="panel">
+          <h2>核心判断</h2>
+          <p id="summary">粘贴推文正文和评论，或载入示例开始分析。</p>
+        </section>
+
+        <section class="grid">
+          <div class="panel">
+            <h2>评论方向</h2>
+            <div id="topics" class="list"></div>
+          </div>
+          <div class="panel">
+            <h2>X 算法信号</h2>
+            <div id="signals" class="list"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>下一步怎么发</h2>
+          <div id="advice" class="cards"></div>
+        </section>
+
+        <section class="panel">
+          <h2>可直接用的开场</h2>
+          <div id="hooks" class="list"></div>
+        </section>
+      </section>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

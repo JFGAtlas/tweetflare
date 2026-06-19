@@ -31,6 +31,12 @@ The analysis is also informed by the public [xai-org/x-algorithm](https://github
 
 ## Quick Start
 
+Static demo:
+
+```text
+https://jfgatlas.github.io/tweetflare/
+```
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
