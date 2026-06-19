@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TweetFlare</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="control-panel">
+        <div class="brand">
+          <span class="mark">TF</span>
+          <div>
+            <h1>TweetFlare</h1>
+            <p>推文爆火解析台</p>
+          </div>
+        </div>
+
+        <label for="tweetUrl">推文链接</label>
+        <input id="tweetUrl" value="https://x.com/example/status/1800000000000000000" />
+
+        <label for="pastedText">推文和评论</label>
+        <textarea id="pastedText" spellcheck="false"></textarea>
+
+        <div class="actions">
+          <button id="analyzeBtn">分析</button>
+          <button id="demoBtn" class="secondary">载入示例</button>
+        </div>
+
+        <p class="hint">
+          配置 FIRECRAWL_API_KEY 后可直接抓取链接；遇到 X 登录墙时，把推文正文和评论粘贴进来即可分析。
+        </p>
+      </aside>
+
+      <section class="workspace">
+        <section class="score-band">
+          <div>
+            <span class="eyebrow">Virality score</span>
+            <strong id="viralScore">--</strong>
+          </div>
+          <div>
+            <span>钩子</span>
+            <b id="hookScore">--</b>
+          </div>
+          <div>
+            <span>争议</span>
+            <b id="debateScore">--</b>
+          </div>
+          <div>
+            <span>清晰</span>
+            <b id="clarityScore">--</b>
+          </div>
+          <div>
+            <span>情绪</span>
+            <b id="emotionScore">--</b>
+          </div>
+        </section>
+
+        <section class="summary-panel">
+          <h2>核心判断</h2>
+          <p id="summary">输入推文链接，或载入示例开始分析。</p>
+        </section>
+
+        <section class="grid two">
+          <div class="panel">
+            <h2>评论方向</h2>
+            <canvas id="topicChart" height="220"></canvas>
+            <div id="topicList" class="list"></div>
+          </div>
+          <div class="panel">
+            <h2>用户意图画像</h2>
+            <canvas id="intentChart" height="220"></canvas>
+            <div id="segmentList" class="list"></div>
+          </div>
+        </section>
+
+        <section class="grid two">
+          <div class="panel">
+            <h2>为什么会火</h2>
+            <div id="whyList" class="list"></div>
+          </div>
+          <div class="panel">
+            <h2>钩子拆解</h2>
+            <div id="hookList" class="list"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>X 算法信号</h2>
+          <div id="algorithmList" class="signal-grid"></div>
+        </section>
+
+        <section class="panel">
+          <h2>下一步发帖策略</h2>
+          <div id="adviceList" class="strategy-grid"></div>
+        </section>
+
+        <section class="grid two">
+          <div class="panel">
+            <h2>可直接用的开场钩子</h2>
+            <div id="hooksList" class="list"></div>
+          </div>
+          <div class="panel">
+            <h2>高频词和风险</h2>
+            <div id="phraseList" class="chips"></div>
+            <div id="riskList" class="list compact"></div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

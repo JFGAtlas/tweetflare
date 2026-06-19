@@ -1,0 +1,279 @@
+:root {
+  color-scheme: light;
+  --ink: #172033;
+  --muted: #647084;
+  --line: #d9e0ea;
+  --panel: #ffffff;
+  --page: #eef3f8;
+  --accent: #0f766e;
+  --accent-2: #b45309;
+  --accent-3: #334155;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+  overflow-x: hidden;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: minmax(320px, 390px) 1fr;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.control-panel {
+  border-right: 1px solid var(--line);
+  background: #fbfcfe;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
+  font-weight: 800;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 16px;
+  margin-bottom: 14px;
+}
+
+.brand p,
+.hint,
+.eyebrow,
+label,
+.list small {
+  color: var(--muted);
+}
+
+label {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 11px 12px;
+  font: inherit;
+  background: white;
+  color: var(--ink);
+}
+
+textarea {
+  min-height: 330px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  min-height: 42px;
+  font-weight: 800;
+  color: white;
+  background: var(--accent);
+  cursor: pointer;
+}
+
+button.secondary {
+  color: var(--ink);
+  background: #dfe7ef;
+}
+
+.workspace {
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+.score-band,
+.panel,
+.summary-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.score-band {
+  display: grid;
+  grid-template-columns: 1.3fr repeat(4, 1fr);
+  gap: 1px;
+  overflow: hidden;
+}
+
+.score-band > div {
+  padding: 18px;
+  background: #fff;
+}
+
+.score-band span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.score-band strong {
+  font-size: 44px;
+}
+
+.score-band b {
+  font-size: 26px;
+}
+
+.summary-panel,
+.panel {
+  padding: 18px;
+}
+
+.summary-panel p {
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+}
+
+.grid.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+.list .item,
+.strategy {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  line-height: 1.55;
+}
+
+.list .item:first-child,
+.strategy:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.strategy-grid,
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.strategy,
+.signal {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px;
+}
+
+.signal-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.strategy b,
+.signal b {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.signal strong {
+  display: block;
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.quote {
+  margin-top: 8px;
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  background: #f7fafc;
+  font-size: 13px;
+}
+
+.compact {
+  font-size: 14px;
+}
+
+@media (max-width: 960px) {
+  .app-shell,
+  .grid.two,
+  .strategy-grid,
+  .signal-grid,
+  .score-band {
+    grid-template-columns: 1fr;
+  }
+
+  .control-panel {
+    position: static;
+    height: auto;
+  }
+}
