@@ -10,6 +10,7 @@ from .analyzer import analyze
 from .firecrawl import FirecrawlError, scrape_markdown
 from .models import AnalyzeRequest, AnalysisResult
 from .parser import parse_firecrawl_markdown, parse_pasted_text
+from .xquik import XquikError, fetch_thread
 
 ROOT = Path(__file__).resolve().parent
 STATIC = ROOT / "static"
@@ -34,6 +35,12 @@ async def analyze_tweet(payload: AnalyzeRequest) -> AnalysisResult:
     if payload.pasted_text.strip():
         post, comments = parse_pasted_text(payload.tweet_url, payload.pasted_text, payload.max_replies)
         return analyze(post, comments, source)
+
+    try:
+        post, comments = fetch_thread(payload.tweet_url, payload.max_replies)
+        return analyze(post, comments, "xquik")
+    except XquikError:
+        pass
 
     try:
         page = await scrape_markdown(payload.tweet_url)
