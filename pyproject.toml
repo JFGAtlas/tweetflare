@@ -20,6 +20,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "ruff>=0.5"]
+xquik = ["x-twitter-scraper==0.4.1"]
 
 [project.scripts]
 tweetflare = "tweetflare.cli:main"
